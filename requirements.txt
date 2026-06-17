@@ -1,0 +1,21 @@
+# 运行时依赖
+PySide6>=6.6
+PyQt-Fluent-Widgets[full]>=1.6
+GitPython>=3.1.40
+keyring>=24
+requests>=2.31
+Pillow>=10
+pywin32>=306; sys_platform == "win32"
+darkdetect>=1.12
+qframelesswindow>=0.3  # NOTE: 实际包名是 PyQt-Frameless-Window
+pydantic>=2.5
+
+# 开发依赖（pip install -r requirements-dev.txt）
+pytest>=7.4
+pytest-qt>=4.2
+pytest-cov>=4.1
+ruff>=0.1
+mypy>=1.7
+
+# 打包依赖（pip install -r requirements-build.txt）
+pyinstaller>=6.3

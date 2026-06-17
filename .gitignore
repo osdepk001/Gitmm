@@ -1,0 +1,74 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===== 虚拟环境 =====
+venv/
+env/
+.venv/
+.env/
+ENV/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== PyInstaller =====
+# 已经在 dist/ build/ 覆盖；显式列出避免歧义
+*.spec
+*.manifest
+
+# ===== 测试 / 覆盖率 =====
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.cache
+
+# ===== 类型检查 =====
+.mypy_cache/
+.ruff_cache/
+
+# ===== 项目特定 =====
+# 运行时配置（含 PAT / token，永远不要进 git）
+config.local.json
+*.log
+logs/
+cache/
+
+# 凭据（keyring 通常不在这里，但保险起见）
+.env
+.env.local
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== PySide6 / Qt =====
+*.qmlc
+*.jsc
