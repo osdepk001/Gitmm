@@ -9,9 +9,14 @@ from pydantic import BaseModel, Field
 
 
 class UserConfig(BaseModel):
-    """Git 全局用户身份。"""
+    """Git 全局用户身份（CLI 模式使用）。
+
+    平台面板（GitHub/Gitee）使用 platform_committers 分别存储。
+    """
     name: str = ""
     email: str = ""
+    platform_committers: dict = Field(default_factory=dict)
+    # platform_committers: {"github": {"name": "...", "email": "..."}, "gitee": {...}}
 
 
 class AppearanceConfig(BaseModel):

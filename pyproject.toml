@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gitmm"
-version = "0.1.0"
-description = "奶蛙的 Git 工具 - 图形化 Git 桌面客户端，支持 Gitee + GitHub 双平台"
+version = "1.5.0"
+description = "Gitmm - 图形化 Git 桌面客户端，支持 Gitee + GitHub 双平台"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "osdepk", email = "898838164@qq.com" }]
@@ -25,7 +25,8 @@ classifiers = [
 ]
 
 dependencies = [
-    "PySide6>=6.6",
+    "PyQt5>=5.15",
+    "PyQt5-Frameless-Window>=0.8",
     "PyQt-Fluent-Widgets[full]>=1.6",
     "GitPython>=3.1.40",
     "keyring>=24",
@@ -33,7 +34,6 @@ dependencies = [
     "Pillow>=10",
     "pywin32>=306; sys_platform == 'win32'",
     "darkdetect>=1.12",
-    "PyQt-Frameless-Window>=0.3.7",
     "pydantic>=2.5",
 ]
 

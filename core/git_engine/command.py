@@ -16,6 +16,7 @@ from __future__ import annotations
 import os
 import shlex
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Sequence
@@ -30,7 +31,12 @@ class GitNotFoundError(GitError):
     """系统未安装 git。"""
 
     def __init__(self) -> None:
-        super().__init__("未检测到 git，请先安装 Git for Windows（https://git-scm.com/download/win）")
+        super().__init__(
+            "未检测到 Git。\n\n"
+            "解决方案：\n"
+            "1. 运行 python scripts/setup_git.py 自动下载便携版 Git\n"
+            "2. 或手动安装 Git for Windows: https://git-scm.com/download/win"
+        )
 
 
 class GitTimeoutError(GitError):
@@ -76,17 +82,23 @@ class GitResult:
 class GitCommand:
     """Git 命令执行器。
 
-    默认调用系统 `git` 命令；可在构造时指定别的二进制路径。
+    默认调用内置 Git（resources/git/）或系统 `git` 命令；
+    可在构造时指定别的二进制路径。
     所有方法都是**同步**的；异步封装在 ui.workers.git_worker 里做。
     """
 
     def __init__(
         self,
         repo_path: str | Path,
-        git_binary: str = "git",
+        git_binary: Optional[str] = None,
     ) -> None:
         self.repo_path = Path(repo_path)
-        self.git_binary = git_binary
+
+        if git_binary is not None:
+            self.git_binary = git_binary
+        else:
+            from core.git_engine.git_bundle import find_git
+            self.git_binary = find_git()
 
     # ===== 入口 =====
     def run(
@@ -123,6 +135,9 @@ class GitCommand:
         # 避免 git 在交互式 prompt 卡住
         run_env.setdefault("GIT_TERMINAL_PROMPT", "0")
         run_env.setdefault("GIT_ASKPASS", "")  # 走我们自己的凭据，不弹 askpass
+        # 禁用 Git Credential Manager 交互弹窗
+        run_env.setdefault("GCM_INTERACTIVE", "Never")
+        run_env.setdefault("GCM_PRESERVE_CREDS", "false")
 
         try:
             proc = subprocess.run(
@@ -135,6 +150,7 @@ class GitCommand:
                 encoding=encoding,
                 errors="replace",
                 timeout=timeout,
+                creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
             )
         except FileNotFoundError as e:
             # 找不到 git 二进制
